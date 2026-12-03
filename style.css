@@ -64,33 +64,67 @@ nav a[aria-current]{color:var(--ink);background:var(--sand)}nav a:hover{color:va
   display: inline-block;
   max-width: 100%;
   margin-top: clamp(16px,1.8vw,30px);
-  padding: 10px 16px;
+  padding: 9px 16px;
   border-radius: 11px;
   background: #fffdfa;
   color: var(--deep);
   font-size: clamp(14px,1.05vw,17px);
-  line-height: 1.35;
+  line-height: 1.2;
   text-decoration: none;
   text-shadow: none;
   box-shadow: 0 2px 8px rgba(0,0,0,.18);
 }
-.badge b{display:block;font-weight:600}
-.badge span{white-space:nowrap}
+.badge b{display:block;font-size:clamp(16px,1.05vw,18px);font-weight:600}
+.badge span{display:block;margin-bottom:2px;font-size:13px;white-space:nowrap}
+.badge:hover{background:var(--pacific-soft)}
+.badge:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero .facts,.hero-summary::before {
+  border:1px solid rgba(255,255,255,.27);
+  border-radius:18px;
+}
 .hero .facts {
   display: grid;
   grid-template-columns: repeat(6,minmax(0,1fr));
   padding: clamp(12px,1.4vw,22px) clamp(10px,1.1vw,18px);
-  border: 1px solid rgba(255,255,255,.27);
-  border-radius: 18px;
   background: rgba(35,39,39,.72);
   text-shadow: 0 1px 3px rgba(15,20,20,.48);
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .hero .facts {
+  .hero .facts,.hero-summary::before {
     background: rgba(35,39,39,.45);
     -webkit-backdrop-filter: blur(5px);
     backdrop-filter: blur(5px);
   }
+}
+@media(min-width:701px) {
+  .hero-summary {
+    --hero-glass-padding:clamp(16px,2vw,30px);
+    --hero-glass-top:var(--hero-glass-padding);
+    --hero-glass-bottom:calc(clamp(16px,1.65vw,28px) - 9px);
+    position:relative;
+    isolation:isolate;
+  }
+  .hero-summary::before {
+    content:"";
+    position:absolute;
+    /* Leave the existing CTA margin partly visible below the glass. */
+    inset:calc(-1 * var(--hero-glass-top)) -14px calc(-1 * var(--hero-glass-bottom)) calc(-1 * var(--hero-glass-padding));
+    z-index:-1;
+    pointer-events:none;
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .hero-summary::before {background:rgba(35,39,39,.45)}
+  }
+}
+@media(min-width:1200px) {
+  .hero-summary {width:92%}
+  .hero-summary::before {right:-20px}
+}
+@media(min-width:2040px) {
+  .hero-summary {width:98%}
+}
+@media(max-height:740px) and (min-width:1200px) {
+  .hero-summary {--hero-glass-top:14px;--hero-glass-bottom:6px;width:98%}
 }
 .hero .facts div{padding:0 clamp(12px,1.45vw,26px);overflow-wrap:anywhere}
 .hero .facts div+div{border-left:1px solid rgba(255,255,255,.23)}
@@ -439,7 +473,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset
   }
   .home-top + main .hero>picture>img{object-position:47% 46%}
   .home-top + main .hero::after{background:linear-gradient(180deg,rgba(8,20,24,.56),rgba(8,20,24,.30) 27%,transparent 53%,transparent 79%,rgba(8,20,24,.48))}
-  .home-top + main .hero .htext{display:contents}
+  .home-top + main .hero :is(.htext,.hero-summary){display:contents}
   .home-top + main .hero .badge{display:none}
   .home-top + main .hero .facts{grid-row:5;row-gap:0;padding:3px 5px;border-radius:12px}
   .home-top + main .hero .facts div{padding:5px 7px}
@@ -467,13 +501,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset
 @media(max-width:600px) and (prefers-reduced-motion:reduce){
   .home-top .scroll,.mobile-menu-toggle span::before,.mobile-menu-toggle span::after{transition:none}
 }
+.residence-hero,.terrace-hero {
+  min-height:calc((100vh - var(--hero-header-height,64px)) * .85);
+  min-height:calc((100svh - var(--hero-header-height,64px)) * .85);
+}
 .residence-hero {
   position:relative;
   isolation:isolate;
   display:grid;
   align-items:center;
-  min-height:calc((100vh - var(--hero-header-height,64px)) * .82);
-  min-height:calc((100svh - var(--hero-header-height,64px)) * .82);
   padding-block:clamp(52px,7vw,108px);
   background:var(--pacific-deep);
   color:#fff;
@@ -497,12 +533,29 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset
 @media(max-width:1000px){
   .residence-hero-copy{width:min(52%,27rem)}
 }
+@media(min-width:601px) and (max-height:840px), (min-width:1480px) and (max-height:910px){
+  .residence-hero{padding-block:18px clamp(24px,3vw,50px)}
+  .residence-hero-copy{transform:none}
+}
+@media(min-width:601px) and (max-height:700px){
+  .residence-hero-eyebrow{margin-bottom:8px}
+  .residence-hero h1{font-size:clamp(38px,min(6vw,calc(24vh - 77px)),92px)}
+  .residence-hero-lede{margin-bottom:8px}
+  .residence-hero-description{margin-bottom:14px}
+}
 @media(max-width:600px){
-  .residence-hero{align-items:end;min-height:calc((100vh - var(--hero-header-height,56px)) * .9);min-height:calc((100svh - var(--hero-header-height,56px)) * .9);padding-block:48px 48px}
+  .residence-hero,.terrace-hero {
+    min-height:calc((100vh - var(--hero-header-height,56px)) * .8);
+    min-height:calc((100svh - var(--hero-header-height,56px)) * .8);
+  }
+  .residence-hero{align-items:end;padding-block:48px}
   .residence-hero picture img{object-position:8% center}
   .residence-hero::after{background:linear-gradient(0deg,rgba(12,28,34,.86),rgba(12,28,34,.58) 34%,transparent 74%)}
   .residence-hero-copy{width:min(100%,25rem);margin-left:0}
   .residence-hero h1{font-size:clamp(38px,11vw,54px)}
+}
+@media(max-width:600px) and (max-height:560px){
+  .residence-hero{padding-block:14px 23px}
 }
 .residence-rooms {
   color-scheme: light;
@@ -707,8 +760,6 @@ dialog.room-viewer::backdrop {background:#07141a}
   isolation:isolate;
   display:grid;
   align-items:end;
-  min-height:calc((100vh - var(--hero-header-height,64px)) * .85);
-  min-height:calc((100svh - var(--hero-header-height,64px)) * .85);
   padding-block:48px clamp(54px,9vh,112px);
   color:#fff;
   background:var(--pacific-deep);
@@ -784,11 +835,7 @@ dialog.room-viewer::backdrop {background:#07141a}
   .terrace-panorama {grid-column:1 / -1}
 }
 @media(max-width:600px) {
-  .terrace-hero {
-    min-height:calc((100vh - var(--hero-header-height,56px)) * .8);
-    min-height:calc((100svh - var(--hero-header-height,56px)) * .8);
-    padding-bottom:46px;
-  }
+  .terrace-hero {padding-bottom:46px}
   .terrace-hero-image {object-position:29% center}
   .terrace-hero::after {background:linear-gradient(0deg,rgba(7,23,30,.9),rgba(7,23,30,.67) 32%,transparent 74%)}
   .terrace-hero h1 {font-size:clamp(36px,9.4vw,54px)}

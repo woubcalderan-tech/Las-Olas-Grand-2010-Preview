@@ -12,6 +12,22 @@
   }
 
   measureHeader();
+
+  const realtorBadge = hero.querySelector('.badge[href="#showing-contacts"]');
+  const contactDirectory = document.getElementById('showing-contacts');
+  if (realtorBadge && contactDirectory) {
+    realtorBadge.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+          event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== realtorBadge.hash) history.pushState(null, '', realtorBadge.hash);
+      contactDirectory.focus({ preventScroll: true });
+      contactDirectory.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      });
+    });
+  }
+
   if (typeof ResizeObserver === 'function') {
     const observer = new ResizeObserver(measureHeader);
     observer.observe(header);
