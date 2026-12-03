@@ -1,10 +1,14 @@
 (() => {
   const header = document.querySelector('header.top');
-  const hero = document.querySelector('.hero');
+  const hero = document.querySelector('.hero, .residence-hero, .terrace-hero, .value-hero');
   if (!header || !hero) return;
 
   function measureHeader() {
-    hero.style.setProperty('--hero-header-height', header.getBoundingClientRect().height + 'px');
+    const height = header.getBoundingClientRect().height + 'px';
+    hero.style.setProperty('--hero-header-height', height);
+    if (hero.classList.contains('residence-hero')) {
+      hero.parentElement.style.setProperty('--residence-header-height', height);
+    }
   }
 
   measureHeader();
